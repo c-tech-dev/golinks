@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  golinks:
+    image: golinks-local:0.0.16
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: local-golinks
+    restart: unless-stopped
+
+    ports:
+      - "8998:8998"
+
+    environment:
+      GOLINKS_PORT: "8998"
+      GOLINKS_DB: "/app/data/golinks.db"
+
+    volumes:
+      - "/volume5/golinks_data:/app/data"
+
+    networks:
+      - proxy-network
+
+networks:
+  proxy-network:
+    external: true
